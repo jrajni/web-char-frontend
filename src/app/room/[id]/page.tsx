@@ -33,7 +33,7 @@ useEffect(() => {
         }));
     }
     ws.onmessage=(event)=>{
-      let msg: any;
+      let msg;
       try { msg = JSON.parse(event.data); } catch { return; }
       if (msg.senderId && msg.senderId === clientIdRef.current) return;
       const v=videoRef.current;
@@ -92,7 +92,7 @@ useEffect(() => {
             break;
             case "chat": {
                 const p = msg.payload ?? {};
-                let from = p.from ?? p.user ?? p.sender ?? (p.message && p.message.from) ?? "User";
+                const from = p.from ?? p.user ?? p.sender ?? (p.message && p.message.from) ?? "User";
                 let text = "";
                 if (typeof p.message === "string") text = p.message;
                 else if (p.message && typeof p.message.text === "string") text = p.message.text;
@@ -148,7 +148,7 @@ return ()=>{
     v.removeEventListener("pause",onPause);
     v.removeEventListener("seeked",onSeek);
 }
-},[]);
+},[id]);
 
 
 const sendChat=async(text:string)=>{
