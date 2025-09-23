@@ -165,7 +165,7 @@ ws.send(JSON.stringify({
   return <div>
     <h2>Room {id} - {connected?"Connected":"Disconnected"}</h2>
     <video ref={videoRef} controls width={640} height={360} >
-      <source src="/sample.mp4" type="video/mp4" />
+      <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
     </video>
     {playBlocked && (
       <div style={{marginTop:8}}>
